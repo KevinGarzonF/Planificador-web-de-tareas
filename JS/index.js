@@ -29,7 +29,6 @@ formulario.addEventListener('submit', function(evento) {
     const descripcion = inputDescripcionTarea.value;
     const fecha = inputFechaTarea.value;
 
-    // ✅ Validación de la Tarea 5 intacta
     if (!validarCampoFormulario(nombre)) {
         mostrarError('¡Ups! El campo "Título" es obligatorio.');
         return;
@@ -40,10 +39,8 @@ formulario.addEventListener('submit', function(evento) {
     }
 
     ocultarError();
-
   
     taskManager.addTask(nombre, descripcion, fecha);
-
     console.log('Tareas en TaskManager:', taskManager.tasks);
 
     taskManager.save();
@@ -53,30 +50,32 @@ formulario.addEventListener('submit', function(evento) {
 });
 
 contenedorTareas.addEventListener("click", function (event) {
-  if (
-    event.target.classList.contains("etiqueta-estado") ||
-    event.target.classList.contains("etiqueta-estado-completada")
-  ) {
-    const parentTask = event.target.parentElement;
-    const taskId = Number(parentTask.dataset.taskId);
-    const tarea = taskManager.tasks.find((t) => t.id === taskId);
+  
 
-    if (tarea) {
-      tarea.status = tarea.status === "PORHACER" ? "HECHA" : "PORHACER";
-      taskManager.save();
-      taskManager.render();
+  if (event.target.classList.contains('done-button')) {
+    const parentTask = event.target.parentElement;
+    const taskId = Number(parentTask.dataset.taskId); 
+    const task = taskManager.getTaskById(taskId);    
+    
+    if (task) {
+      task.status = 'DONE'; 
+      taskManager.save(); 
+      taskManager.render(); 
     }
     return;
   }
 
-  // parte para eliminar tarea
+  
   if (event.target.classList.contains("delete-button")) {
     const parentTask = event.target.parentElement;
     const taskId = Number(parentTask.dataset.taskId);
     taskManager.deleteTask(taskId);
     taskManager.save();
     taskManager.render();
+    return;
   }
 });
 
+
+taskManager.load();
 taskManager.render();
