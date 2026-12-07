@@ -2,7 +2,7 @@ class TaskManager {
   constructor(currentId = 0) {
     this.tasks = [];
     this.currentId = currentId;
-    // ❌ Quitamos la carga de localStorage del constructor
+  
   }
 
   addTask(name, description, dueDate, status = 'PORHACER') {
@@ -26,7 +26,7 @@ class TaskManager {
     this.tasks = newTasks;
   }
 
-  // ✅ NUEVO SAVE (como pide la Tarea 8)
+  
   save() {
     const tasksJson = JSON.stringify(this.tasks);
     localStorage.setItem('tasks', tasksJson);
@@ -80,16 +80,16 @@ class TaskManager {
     if (tasksJson) {
       const parsed = JSON.parse(tasksJson);
       
-      // Si por alguna razón hay un objeto viejo, extraemos el array
+
       if (Array.isArray(parsed)) {
         this.tasks = parsed;
       } else if (parsed.tasks) {
         this.tasks = parsed.tasks;
       } else {
-        this.tasks = []; // Si hay basura, lo dejamos vacío
+        this.tasks = []; 
       }
     } else {
-      this.tasks = []; // Si no hay nada, arranca vacío
+      this.tasks = []; 
     }
 
     const currentId = localStorage.getItem('currentId');

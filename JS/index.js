@@ -76,6 +76,11 @@ contenedorTareas.addEventListener("click", function (event) {
   }
 });
 
+// Bloquear fechas anteriores a hoy
+const hoy = new Date();
+hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
+inputFechaTarea.min = hoy.toISOString().split("T")[0];
+
 
 taskManager.load();
 taskManager.render();
