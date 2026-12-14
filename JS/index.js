@@ -82,5 +82,57 @@ hoy.setMinutes(hoy.getMinutes() - hoy.getTimezoneOffset());
 inputFechaTarea.min = hoy.toISOString().split("T")[0];
 
 
+// filtro
+
+const buscador = document.querySelector('#buscadorTareas');
+const botonesFiltro = document.querySelectorAll('.filtro-btn');
+
+let textoBusqueda = '';
+let filtroEstado = 'todas';
+
+
+function aplicarFiltros() {
+
+    let tareasFiltradas = taskManager.tasks;
+
+
+    if (textoBusqueda !== '') {
+        tareasFiltradas = tareasFiltradas.filter(task => 
+            task.name.toLowerCase().includes(textoBusqueda.toLowerCase())
+        );
+    }
+
+
+    if (filtroEstado !== 'todas') {
+        tareasFiltradas = tareasFiltradas.filter(task => 
+            task.status === filtroEstado
+        );
+    }
+
+   
+    taskManager.render(tareasFiltradas);
+}
+
+
+buscador.addEventListener('input', (event) => {
+    textoBusqueda = event.target.value;
+    aplicarFiltros();
+});
+
+
+botonesFiltro.forEach(boton => {
+    boton.addEventListener('click', (event) => {
+        
+        botonesFiltro.forEach(b => b.classList.remove('active'));
+    
+        event.target.classList.add('active');
+        
+        
+        filtroEstado = event.target.dataset.filtro;
+        aplicarFiltros();
+    });
+});
+
+
 taskManager.load();
 taskManager.render();

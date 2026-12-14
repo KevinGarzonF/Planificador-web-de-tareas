@@ -23,20 +23,12 @@
                         <li class="nav-item mb-2">
                             <a class="nav-link text-muted">Inicio</a>
                         </li>
-                        <li class="nav-item mb-2">
-                            <a class="nav-link text-muted">Tareas</a>
-                        </li>
-                        <li class="nav-item mb-2">
-                            <a class="nav-link text-muted">Calendario</a>
-                        </li>
-                        <li class="nav-item mb-2">
-                            <a class="nav-link text-muted">Equipo</a>
-                        </li>
+                        
                     </ul>
                 </div>
             </div>
 
-            <!-- Seccion principal -->
+            <!--Seccion principal -->
             <div class="col-md-9">
 
                 <!-- Lista de tareas -->
@@ -47,6 +39,19 @@
                     <div class="row" id="contenedorTareas">
 
 
+                    </div>
+
+                </div>
+                <!--Buscador y filtros-->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <input type="text" id="buscadorTareas" class="form-control"
+                            placeholder="tarea que quieres buscar">
+                    </div>
+                    <div class="col-md-6 d-flex gap-2 justify-content-end">
+                        <button class="btn btn-outline-primary filtro-btn active" data-filtro="todas">Todas</button>
+                        <button class="btn btn-outline-warning filtro-btn" data-filtro="PORHACER">Pendientes</button>
+                        <button class="btn btn-outline-success filtro-btn" data-filtro="DONE">Hechas</button>
                     </div>
                 </div>
 

@@ -2,7 +2,6 @@ class TaskManager {
   constructor(currentId = 0) {
     this.tasks = [];
     this.currentId = currentId;
-  
   }
 
   addTask(name, description, dueDate, status = 'PORHACER') {
@@ -25,7 +24,6 @@ class TaskManager {
     }
     this.tasks = newTasks;
   }
-
   
   save() {
     const tasksJson = JSON.stringify(this.tasks);
@@ -54,11 +52,17 @@ class TaskManager {
     `;
   }
 
-  render() {
+  
+  render(tareasAMostrar = this.tasks) {
     const contenedor = document.querySelector('#contenedorTareas');
     contenedor.innerHTML = ''; 
     
-    for (let task of this.tasks) {
+    if (tareasAMostrar.length === 0) {
+      contenedor.innerHTML = `<div class="col-12 text-center text-muted mt-4"><p>No se encontraron tareas.</p></div>`;
+      return;
+    }
+
+    for (let task of tareasAMostrar) {
       const taskHtml = this.createTaskHtml(task.id, task.name, task.description, task.dueDate, task.status);
       contenedor.innerHTML += taskHtml;
     }
@@ -74,13 +78,10 @@ class TaskManager {
     return foundTask;
   }
 
-  
   load() {
     const tasksJson = localStorage.getItem('tasks');
     if (tasksJson) {
       const parsed = JSON.parse(tasksJson);
-      
-
       if (Array.isArray(parsed)) {
         this.tasks = parsed;
       } else if (parsed.tasks) {
